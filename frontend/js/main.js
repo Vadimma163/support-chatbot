@@ -138,7 +138,7 @@ async function handleAuthSubmit(event) {
   }
 }
 
-// отправка сообщения: кнопка и Enter вызывают submit формы
+// отправка сообщения - кнопка и Enter вызывают submit формы
 async function handleSend(event) {
   event.preventDefault();
   if (isWaiting) {
