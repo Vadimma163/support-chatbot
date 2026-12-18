@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Железный хук — чат-бот поддержки</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+
+    <section id="auth-section" class="card auth hidden">
+      <div class="auth__logo" aria-hidden="true">🥊</div>
+      <h1 class="auth__title">Железный хук</h1>
+      <p class="auth__subtitle">Клуб единоборств. Войдите, чтобы задать вопрос боту.</p>
+
+      <div class="tabs">
+        <button type="button" class="tab tab--active" data-mode="login">Вход</button>
+        <button type="button" class="tab" data-mode="register">Регистрация</button>
+      </div>
+
+      <form id="auth-form" class="auth-form" novalidate>
+        <label for="username">Логин</label>
+        <input type="text" id="username" name="username" maxlength="50" autocomplete="username" placeholder="boxer_01">
+
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" maxlength="32" autocomplete="current-password" placeholder="Не меньше 6 символов">
+
+        <p id="auth-error" class="error hidden" role="alert"></p>
+
+        <button type="submit" id="auth-submit" class="btn btn--primary">Войти</button>
+      </form>
+    </section>
+
+    <section id="chat-section" class="card chat hidden">
+      <header class="chat__header">
+        <div class="chat__info">
+          <span class="chat__logo" aria-hidden="true">🥊</span>
+          <div>
+            <h2 class="chat__title">Железный хук</h2>
+            <p class="chat__status">Бот онлайн · <span id="user-name"></span></p>
+          </div>
+        </div>
+        <div class="chat__actions">
+          <button type="button" id="clear-btn" class="btn btn--ghost">Очистить чат</button>
+          <button type="button" id="logout-btn" class="btn btn--ghost">Выйти</button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+      <div id="typing" class="typing hidden">
+        <span>Бот печатает</span>
+        <span class="typing__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+
+      <p id="chat-error" class="error hidden" role="alert"></p>
+
+      <form id="chat-form" class="chat__form" novalidate>
+        <label for="message-input" class="visually-hidden">Сообщение</label>
+        <input type="text" id="message-input" maxlength="500" autocomplete="off" placeholder="Спросите про абонементы, расписание, тренировки...">
+        <button type="submit" id="send-btn" class="btn btn--primary">Отправить</button>
+      </form>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
